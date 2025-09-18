@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>BookStore — The Timeless Journey</title>
+    <style>
+      :root {
+        --nav-h: 72px;
+        --accent: #ff4081;
+        --pink-1: #ffd2d2;
+        --pink-2: #f7bfc0;
+        --blue-1: #e8f3ff;
+        --green-1: #e9fff0;
+        --bg: #f9f9f9;
+        --text: #111;
+      }
+
+      /* ---------- Global ---------- */
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial;
+        background: var(--bg);
+        color: var(--text);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        overflow-x: hidden;
+      }
+      section {
+        padding: 72px 10%;
+      }
+      h1,
+      h2,
+      h3 {
+        margin: 0;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      /* ---------- NAVBAR ---------- */
+      header {
+        position: fixed;
+        inset: 0 0 auto 0;
+        height: var(--nav-h);
+        display: flex;
+        align-items: center;
+        z-index: 1200;
+        transition: background 0.3s ease, box-shadow 0.3s ease,
+          backdrop-filter 0.3s;
+        padding: 0 10%;
+      }
+      header .nav-inner {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        color: white;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 700;
+        font-size: 1.1rem;
+      }
+      .logo-swatch {
+        width: 26px;
+        height: 20px;
+        border-radius: 3px;
+        background: linear-gradient(90deg, #8ef2b0, #6bdcff, #f9a1ff);
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+      }
+
+      nav ul {
+        list-style: none;
+        display: flex;
+        gap: 22px;
+        align-items: center;
+        margin: 0;
+        padding: 0;
+      }
+      nav li a {
+        font-weight: 600;
+        padding: 6px 4px;
+        position: relative;
+        color: white;
+        transition: color 0.22s ease;
+      }
+      nav li a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -8px;
+        height: 3px;
+        width: 0;
+        margin: auto;
+        background: var(--accent);
+        border-radius: 999px;
+        transition: width 0.28s ease;
+        opacity: 0.95;
+      }
+      nav li a:hover {
+        color: #ff8600;
+      }
+      nav li a:hover::after {
+        width: 40%;
+      }
+
+      /* CTA on nav */
+      .nav-cta {
+        margin-left: 18px;
+        background: #ff8600;
+        color: #fff;
+        border: none;
+        padding: 10px 14px;
+        border-radius: 12px;
+        font-weight: 700;
+        box-shadow: 0 10px 30px rgba(255, 64, 129, 0.15);
+        cursor: pointer;
+        transition: transform 0.18s ease, box-shadow 0.18s;
+      }
+      .nav-cta:active {
+        transform: translateY(1px);
+      }
+      .nav-cta:hover {
+        box-shadow: 0 14px 36px rgba(255, 64, 129, 0.18);
+      }
+
+      /* Navbar background while page top */
+      header.transparent {
+        background: transparent;
+      }
+      header.solid {
+        background: black;
+        box-shadow: 0 8px 30px rgba(17, 24, 39, 0.06);
+        backdrop-filter: blur(6px);
+      }
+
+      /* Mobile hamburger */
+      .hamburger {
+        display: none;
+        width: 42px;
+        height: 42px;
+        border-radius: 10px;
+        background: rgba(0, 0, 0, 0.05);
+        border: none;
+        align-items: center;
+        justify-content: center;
+      }
+      .hamburger svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      .mobile-menu {
+        position: fixed;
+        top: var(--nav-h);
+        right: 0;
+        left: 0;
+        height: calc(100vh - var(--nav-h));
+        background: rgba(15, 15, 15, 0.95);
+        color: #fff;
+        display: none;
+        flex-direction: column;
+        gap: 28px;
+        align-items: center;
+        justify-content: center;
+        z-index: 1100;
+      }
+      .mobile-menu.open {
+        display: flex;
+      }
+      .mobile-menu a {
+        font-size: 1.25rem;
+        color: #fff;
+      }
+
+      /* ---------- HERO ---------- */
+      .hero {
+        min-height: calc(100vh - var(--nav-h));
+        display: flex;
+        align-items: center;
+        gap: 40px;
+        padding-top: calc(var(--nav-h) + 32px); /* ensure nav visible */
+        background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+          url("Gemini_Generated_Image_8do3tl8do3tl8do3.png") no-repeat center
+            center fixed;
+        background-size: cover;
+        color: white; /* makes text readable */
+        position: relative;
+        overflow: hidden;
+        background-attachment: local;
+      }
+
+      /* subtle floating shapes to add wow */
+      .hero::before,
+      .hero::after {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(40px);
+        opacity: 0.55;
+        transform: translate3d(0, 0, 0);
+      }
+      .hero::before {
+        width: 420px;
+        height: 420px;
+        background: radial-gradient(
+          circle at 30% 30%,
+          rgba(255, 64, 129, 0.28),
+          transparent 30%
+        );
+        right: 6%;
+        top: -60px;
+      }
+      .hero::after {
+        width: 620px;
+        height: 620px;
+        background: radial-gradient(
+          circle at 70% 70%,
+          rgba(107, 220, 255, 0.1),
+          transparent 25%
+        );
+        right: -140px;
+        bottom: -120px;
+      }
+
+      .hero-inner {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: 40px;
+      }
+      .hero-left {
+        flex: 1;
+        max-width: 60%;
+        animation: slideInLeft 0.9s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+      }
+      .hero-left h1 {
+        font-size: 64px;
+        line-height: 1.02;
+        margin-bottom: 18px;
+        color: #ffffff;
+        font-weight: 800;
+      }
+      .hero-left h1 .accent {
+        color: #ff8600;
+      }
+      .sub {
+        color: white;
+        margin-bottom: 24px;
+        font-size: 16px;
+      }
+      .btn-large {
+        display: inline-block;
+        background: #ff8600;
+        color: #fff;
+        padding: 14px 22px;
+        border-radius: 14px;
+        font-weight: 800;
+        box-shadow: 0 16px 40px rgba(255, 64, 129, 0.15);
+        transform: translateZ(0);
+        transition: transform 0.18s, box-shadow 0.18s;
+      }
+      .btn-large:hover {
+        transform: translateY(-4px) scale(1.02);
+      }
+
+      .hero-right {
+        flex: 0 0 46%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        perspective: 1100px;
+        animation: slideInRight 0.9s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+      }
+      .book-frame {
+        width: 460px;
+        max-width: 85%;
+        transform-style: preserve-3d;
+        transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1),
+          box-shadow 0.45s;
+        will-change: transform;
+        cursor: grab;
+      }
+      .book-frame img {
+        width: 100%;
+        display: block;
+        border-radius: 14px;
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.25),
+          0 10px 20px rgba(0, 0, 0, 0.12);
+        transform: translateZ(40px) rotateY(-10deg) rotateX(4deg);
+      }
+      .book-frame:hover {
+        transform: translateY(-8px) rotateZ(-1deg) scale(1.02);
+        box-shadow: 0 40px 80px rgba(0, 0, 0, 0.32);
+      }
+
+      /* ---------- SPLIT SECTIONS ---------- */
+      .split {
+        display: flex;
+        gap: 36px;
+        align-items: center;
+        flex-wrap: wrap;
+        padding: 72px 10%;
+        box-sizing: border-box;
+        border-radius: 12px;
+      }
+      .split img {
+        width: 320px;
+        max-width: 100%;
+        border-radius: 12px;
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
+      }
+      .split .split-content {
+        flex: 1;
+        min-width: 260px;
+      }
+      .about {
+        background: var(--blue-1);
+        margin: 28px 0;
+        border-radius: 14px;
+      }
+      .book {
+        background: var(--blue-1);
+        margin: 28px 0;
+        border-radius: 14px;
+      }
+      .blog {
+        background: var(--blue-1);
+        margin: 28px 0;
+        border-radius: 14px;
+      }
+
+      /* testimonials separate */
+      .testimonials {
+        background: var(--blue-1);
+        margin: 28px 0;
+        border-radius: 12px;
+        padding: 64px 10%;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+        text-align: center;
+      }
+      .testimonial-items {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 22px;
+        margin-top: 28px;
+      }
+      .testimonial {
+        background: white;
+        border-radius: 12px;
+        padding: 20px;
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.06);
+        transform: translateY(8px);
+        transition: transform 0.28s, box-shadow 0.28s;
+      }
+      .testimonial:hover {
+        transform: translateY(0);
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.08);
+      }
+
+      /* blog cards */
+      .blog-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        padding-top: 20px;
+      }
+      .card {
+        background: white;
+        padding: 22px;
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+        transition: transform 0.25s;
+      }
+      .card:hover {
+        transform: translateY(-8px);
+      }
+
+      /* ---------- reveal animations ---------- */
+      .reveal {
+        opacity: 0;
+        transform: translateY(28px) scale(0.98);
+        transition: all 0.8s cubic-bezier(0.2, 0.9, 0.3, 1);
+        will-change: transform, opacity;
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: none;
+      }
+
+      /* ---------- small screens ---------- */
+      @media (max-width: 980px) {
+        nav ul {
+          display: none;
+        }
+        .hamburger {
+          display: flex;
+        }
+        .nav-cta {
+          display: none;
+        }
+        header {
+          padding: 0 6%;
+        }
+        .hero-left {
+          max-width: 100%;
+          text-align: center;
+        }
+        .hero-left h1 {
+          font-size: 40px;
+        }
+        .hero-inner {
+          flex-direction: column-reverse;
+          gap: 26px;
+        }
+        section {
+          padding: 56px 6%;
+        }
+        .split {
+          padding: 48px 6%;
+        }
+        .split img {
+          width: 260px;
+        }
+        .hero::before {
+          display: none;
+        }
+        .hero::after {
+          display: none;
+        }
+      }
+      @media (max-width: 520px) {
+        .hero-left h1 {
+          font-size: 30px;
+        }
+        .sub {
+          font-size: 15px;
+        }
+        .book-frame {
+          width: 84%;
+        }
+        .split img {
+          width: 100%;
+        }
+        header {
+          padding: 0 5%;
+        }
+      }
+
+      /* ---------- small keyframe helpers ---------- */
+      @keyframes slideInLeft {
+        from {
+          opacity: 0;
+          transform: translateX(-30px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @keyframes slideInRight {
+        from {
+          opacity: 0;
+          transform: translateX(30px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAV -->
+    <header id="site-header" class="transparent" role="banner">
+      <div class="nav-inner">
+        <div class="brand">
+          <span class="logo-swatch" aria-hidden="true"></span>
+          <span>ANTHI'S BOOK</span>
+        </div>
+
+        <nav role="navigation" aria-label="Main Navigation">
+          <ul id="nav-list">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#about">Author</a></li>
+            <li><a href="#book">Book</a></li>
+            <li><a href="#blog">Blog</a></li>
+          </ul>
+        </nav>
+
+        <div style="display: flex; align-items: center; gap: 12px">
+          <button class="nav-cta" id="buy-top">Buy Now</button>
+          <button class="hamburger" id="hamburger" aria-label="Open menu">
+            <!-- simple hamburger icon -->
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#111"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <line x1="3" y1="7" x2="21" y2="7"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="17" x2="21" y2="17"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- mobile menu -->
+      <div id="mobile-menu" class="mobile-menu" aria-hidden="true">
+        <a href="#hero">Home</a>
+        <a href="#about">Author</a>
+        <a href="#book">Book</a>
+        <a href="#blog">Blog</a>
+        <button class="nav-cta" id="mobile-buy">Buy Now</button>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <div class="hero-inner">
+        <div class="hero-left">
+          <h1>
+            🌊 Sheena The <span class="accent">Mermaid And</span><br /><span
+              class="accent"
+              >The Small Boy</span
+            >
+          </h1>
+          <p class="sub">
+            A magical story of friendship, courage, and adventure beneath the
+            waves.
+          </p>
+          <a class="btn-large" href="#book">Get Your Copy — $14.99</a>
+        </div>
+
+        <div class="hero-right">
+          <div class="book-frame" id="book-3d">
+            <img
+              src="ChatGPT Image Sep 18, 2025, 10_10_54 AM.png"
+              alt="Book cover image"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT AUTHOR (split) -->
+    <section
+      class="split about reveal"
+      id="about"
+      aria-labelledby="about-title"
+    >
+      <img
+        src="https://i.pravatar.cc/400"
+        alt="Author portrait"
+        loading="lazy"
+      />
+      <div class="split-content">
+        <h2 id="about-title">About the Author</h2>
+        <p style="margin-top: 12px; color: #333">
+          John Doe is an award-winning writer known for deep storytelling and
+          inspirational works. His writing blends wisdom, emotion, and practical
+          guidance to create memorable reading experiences.
+        </p>
+      </div>
+    </section>
+
+    <!-- ABOUT BOOK (split) -->
+    <section class="split book reveal" id="book" aria-labelledby="book-title">
+      <img
+        src="ChatGPT Image Sep 18, 2025, 10_20_15 AM.png"
+        alt="Book cover"
+        loading="lazy"
+      />
+      <div class="split-content">
+        <h2 id="book-title">About the Book</h2>
+        <p style="margin-top: 12px; color: #333">
+          A heartwarming tale of friendship between a mermaid and a small boy —
+          full of wonder, courage, and discovery.
+        </p>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS (not in nav) -->
+    <section
+      class="testimonials reveal"
+      id="testimonials"
+      aria-labelledby="testi-title"
+    >
+      <h2 id="testi-title">What Readers Say</h2>
+      <div class="testimonial-items">
+        <div class="testimonial">
+          <strong>Sarah M.</strong>
+          <p style="margin-top: 10px; font-style: italic">
+            "A masterpiece — changed how I approach life."
+          </p>
+        </div>
+        <div class="testimonial">
+          <strong>James P.</strong>
+          <p style="margin-top: 10px; font-style: italic">
+            "Beautifully written, deeply inspiring."
+          </p>
+        </div>
+        <div class="testimonial">
+          <strong>Emily R.</strong>
+          <p style="margin-top: 10px; font-style: italic">
+            "Packed with lessons I revisit often."
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOG -->
+    <section class="blog reveal" id="blog" aria-labelledby="blog-title">
+      <h2 id="blog-title">From the Blog</h2>
+      <div class="blog-grid">
+        <article class="card">
+          <h3>Behind the Scenes</h3>
+          <p style="margin-top: 8px; color: #444">
+            Discover the inspiration and process behind the book.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Writing Tips</h3>
+          <p style="margin-top: 8px; color: #444">
+            Short techniques from the author on strong storytelling.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Events & Signings</h3>
+          <p style="margin-top: 8px; color: #444">
+            Where to meet the author next — signups and details.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer
+      style="
+        background: #111;
+        color: #fff;
+        padding: 28px 10%;
+        text-align: center;
+      "
+    >
+      <small>© 2025 BookStore. All rights reserved.</small>
+    </footer>
+
+    <script>
+      // NAV: transparent -> solid on scroll
+      const header = document.getElementById("site-header");
+      const navList = document.getElementById("nav-list");
+      const mobileMenu = document.getElementById("mobile-menu");
+      const hamburger = document.getElementById("hamburger");
+
+      function updateHeader() {
+        if (window.scrollY > 40) {
+          header.classList.remove("transparent");
+          header.classList.add("solid");
+        } else {
+          header.classList.remove("solid");
+          header.classList.add("transparent");
+        }
+      }
+      updateHeader();
+      window.addEventListener("scroll", updateHeader);
+
+      // Mobile toggle
+      hamburger.addEventListener("click", () => {
+        const open = mobileMenu.classList.toggle("open");
+        hamburger.setAttribute("aria-expanded", open ? "true" : "false");
+        mobileMenu.setAttribute("aria-hidden", open ? "false" : "true");
+        // change hamburger icon visually by toggling inner svg stroke color
+        hamburger.querySelector("svg").style.stroke = open ? "#fff" : "#111";
+      });
+
+      // Close mobile menu when link clicked
+      mobileMenu.querySelectorAll("a").forEach((a) => {
+        a.addEventListener("click", () => mobileMenu.classList.remove("open"));
+      });
+
+      // Smooth tilt follow cursor on .book-frame (subtle)
+      const frame = document.getElementById("book-3d");
+      if (frame) {
+        frame.addEventListener("mousemove", (e) => {
+          const r = frame.getBoundingClientRect();
+          const dx = (e.clientX - (r.left + r.width / 2)) / r.width;
+          const dy = (e.clientY - (r.top + r.height / 2)) / r.height;
+          frame.style.transform = `rotateY(${dx * 8}deg) rotateX(${
+            -dy * 6
+          }deg) translateZ(0)`;
+        });
+        frame.addEventListener(
+          "mouseleave",
+          () => (frame.style.transform = "")
+        );
+      }
+
+      // IntersectionObserver for reveal animations (with optional data-delay)
+      const observer = new IntersectionObserver(
+        (entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const el = entry.target;
+              const delay = parseFloat(el.datasetDelay) || 0;
+              setTimeout(() => el.classList.add("visible"), delay);
+              obs.unobserve(el);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+
+      document.querySelectorAll(".reveal").forEach((el, i) => {
+        // slight staggering: apply small delay for each element block
+        el.datasetDelay = i * 120;
+        observer.observe(el);
+      });
+
+      // ensure nav anchors close mobile menu when clicked (and smooth behavior)
+      document.querySelectorAll('a[href^="#"]').forEach((a) => {
+        a.addEventListener("click", (e) => {
+          const href = a.getAttribute("href");
+          if (href.length > 1) {
+            // close mobile menu
+            mobileMenu.classList.remove("open");
+          }
+        });
+      });
+
+      // Accessibility: close mobile with Escape
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") mobileMenu.classList.remove("open");
+      });
+    </script>
+  </body>
+</html>
